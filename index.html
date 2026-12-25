@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Clipper</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:16px;font:15px/1.5 system-ui,sans-serif;background:#111827;color:#f3f4f6}
+h1{margin:0 0 12px;font-size:22px}h2{font-size:17px;margin:0 0 8px}
+section{background:#1f2937;border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;margin:8px 0 2px;color:#9ca3af;font-size:13px}
+input,select,textarea,button{width:100%;font:inherit;border-radius:8px;border:1px solid #374151;background:#111827;color:inherit;padding:9px}
+button{background:#2563eb;border:0;cursor:pointer;margin-top:8px}button:disabled{opacity:.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas,video{display:block;width:100%;max-width:270px;margin:10px auto;border-radius:10px;background:#000}
+pre{white-space:pre-wrap;font:inherit;background:#111827;border-radius:8px;padding:10px}
+a{color:#93c5fd}small{color:#9ca3af}[hidden]{display:none}
+</style>
+</head>
+<body>
+<h1>Clipper</h1>
+<section>
+  <h2>1. Topik &amp; funnel</h2>
+  <label for="topic">Top 10 pencarian Indonesia 2026</label><select id="topic"></select>
+  <div class="row">
+    <div><label for="stage">Funnel</label><select id="stage">
+      <option value="0">TOFU (jangkauan)</option><option value="1">MOFU (pertimbangan)</option><option value="2">BOFU (aksi)</option></select></div>
+    <div><label for="cta">CTA</label><input id="cta" value="Follow untuk tips berikutnya."></div>
+  </div>
+  <label for="hook">Hook (tampil di video)</label><input id="hook">
+  <label for="post">Post / caption</label><textarea id="post" rows="4"></textarea>
+  <button id="copy">Salin caption</button>
+  <p><small>Cari referensi: <a id="yt" target="_blank" rel="noopener">YouTube</a> · <a id="tt" target="_blank" rel="noopener">TikTok</a></small></p>
+</section>
+<section>
+  <h2>2. Potong video</h2>
+  <small>Unggah hanya rekaman milik sendiri atau berlisensi. Video diproses di perangkat, tidak diunggah ke server.</small>
+  <label for="file">Video</label><input id="file" type="file" accept="video/*">
+  <div class="row">
+    <div><label for="start">Mulai (detik)</label><input id="start" type="number" min="0" step="0.5" value="0"></div>
+    <div><label for="dur">Durasi</label><select id="dur"><option>15</option><option selected>30</option><option>60</option></select></div>
+  </div>
+  <video id="src" playsinline controls hidden></video>
+  <canvas id="cv" width="720" height="1280"></canvas>
+  <button id="render" disabled>Buat klip 9:16</button>
+  <p id="status" role="status"></p>
+  <video id="out" playsinline controls hidden></video>
+  <p><a id="dl" hidden>Unduh klip</a></p>
+</section>
+<section><h2>Sumber peringkat</h2><ul id="sources"></ul>
+<small>Peringkat 4–10 baru didukung sumber sekunder. Cek ulang sebelum dipakai resmi.</small></section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
